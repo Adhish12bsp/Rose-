@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <title>Sandhanika ❤️</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
+/* Base */
 body{
   margin:0;
-  font-family: 'Poppins', Arial, sans-serif;
-  background: linear-gradient(135deg,#ff6a88,#ff99ac);
-  color:white;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff7a8a,#ffb3c1);
   overflow:hidden;
 }
 
-/* Scene base */
+/* Scene */
 .scene{
   position:fixed;
   inset:0;
@@ -22,43 +23,43 @@ body{
   justify-content:center;
   text-align:center;
   opacity:0;
-  transform:translateY(16px) scale(.98);
-  transition:
-    opacity .9s cubic-bezier(.4,0,.2,1),
-    transform .9s cubic-bezier(.4,0,.2,1);
+  transform:translateY(20px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
 }
 .scene.active{
   opacity:1;
-  transform:translateY(0) scale(1);
+  transform:translateY(0);
 }
 
 /* Card */
 .card{
-  background:rgba(255,255,255,0.18);
-  padding:30px;
-  border-radius:22px;
+  background:#ffffff;
+  color:#111111;
+  padding:28px;
+  border-radius:20px;
   max-width:85%;
-  box-shadow:0 12px 34px rgba(0,0,0,.35);
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
 }
 
 .big{ font-size:30px; font-weight:600; }
 .mid{ font-size:22px; }
-.small{ font-size:18px; opacity:.95; }
+.small{ font-size:18px; }
 
 /* Gift & hearts */
 .gift{
   font-size:90px;
-  animation:bounce .9s infinite;
+  animation:bounce 1s infinite;
 }
 @keyframes bounce{
   0%,100%{ transform:translateY(0) }
   50%{ transform:translateY(-12px) }
 }
+
 .heart{
   position:fixed;
   bottom:-20px;
   font-size:22px;
-  animation:rise 1.9s ease forwards;
+  animation:rise 2s ease forwards;
 }
 @keyframes rise{
   to{ transform:translateY(-110vh); opacity:0 }
@@ -68,10 +69,14 @@ body{
 
 <body>
 
+<!-- SCENE 1 -->
 <div class="scene active">
-  <div class="card big">Hey Sandhanika 🌹</div>
+  <div class="card big">
+    Hey Sandhanika 🌹
+  </div>
 </div>
 
+<!-- SCENE 2 -->
 <div class="scene">
   <div class="card mid">
     Ye rose sirf phool nahi,<br>
@@ -79,12 +84,14 @@ body{
   </div>
 </div>
 
+<!-- SCENE 3 -->
 <div class="scene">
   <div class="card big">
     Tum meri favourite feeling ho 💖
   </div>
 </div>
 
+<!-- SCENE 4 -->
 <div class="scene">
   <div class="card mid">
     Jab bhi tum saath hoti ho,<br>
@@ -92,6 +99,7 @@ body{
   </div>
 </div>
 
+<!-- SCENE 5 GIFT -->
 <div class="scene" id="giftScene">
   <div class="card">
     <div class="gift">🎁</div>
@@ -99,6 +107,7 @@ body{
   </div>
 </div>
 
+<!-- SCENE 6 FINAL -->
 <div class="scene">
   <div class="card big">
     Happy Rose Day 🌹<br><br>
@@ -109,30 +118,30 @@ body{
 <script>
 const scenes = document.querySelectorAll('.scene');
 let i = 0;
-
-/* Reel-like timing: ~2.2 sec */
-const REEL_TIME = 2200;
+const TIME = 2200; // reel timing
 
 const interval = setInterval(()=>{
   scenes[i].classList.remove('active');
   i++;
   if(i < scenes.length){
     scenes[i].classList.add('active');
-    if(scenes[i].id === 'giftScene') popHearts();
+    if(scenes[i].id === 'giftScene'){
+      popHearts();
+    }
   } else {
     clearInterval(interval);
   }
-}, REEL_TIME);
+}, TIME);
 
 function popHearts(){
-  for(let j=0;j<16;j++){
+  for(let j=0;j<18;j++){
     const h = document.createElement('div');
     h.className = 'heart';
     h.innerText = '❤️';
     h.style.left = Math.random()*100 + 'vw';
-    h.style.animationDelay = (Math.random()*0.4)+'s';
+    h.style.animationDelay = (Math.random()*0.5)+'s';
     document.body.appendChild(h);
-    setTimeout(()=>h.remove(), 1900);
+    setTimeout(()=>h.remove(),2000);
   }
 }
 </script>
